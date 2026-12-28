@@ -1,0 +1,29 @@
+name: Daily Report Automation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate report
+        run: |
+          echo "Daily Project Report"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Date: $(date)"
+          echo "Automation is working!"
+
+      - name: Save report
+        run: |
+          echo "Daily Project Report" > report.txt
+          echo "Automation is working!" >> report.txt
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-report
+          path: report.txt
